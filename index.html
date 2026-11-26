@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="nl" data-os="linux" data-lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Przemek Garbowski · Security student</title>
+<meta name="description" content="Portfolio en CV van Przemek Garbowski – HBO-ICT-student (Fontys) met specialisatie Security / Blue Teaming, ex-datacenter engineer en systeembeheerder.">
+<meta name="author" content="Przemek Garbowski">
+<meta name="theme-color" content="#222226">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Przemek Garbowski · Security student">
+<meta property="og:description" content="HBO-ICT-student (Fontys) · Blue Teaming · ex-datacenter engineer en systeembeheerder.">
+<meta property="og:url" content="https://przemekgarbowski.github.io/">
+<meta property="og:image" content="https://przemekgarbowski.github.io/foto.jpg">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23222226'/%3E%3Cpath d='M16 22l12 10-12 10' stroke='%2378aeed' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M32 44h16' stroke='%23fff' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cantarell:wght@400;700&family=Source+Code+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* ============ THEMA'S ============ */
+html[data-os="linux"]{
+  --bg:#222226; --surface:#2e2e32; --surface-2:#38383d; --border:rgba(255,255,255,.09);
+  --text:#ffffff; --muted:rgba(255,255,255,.66); --accent:#78aeed; --accent-bg:#3584e4; --accent-fg:#fff;
+  --ok:#8ff0a4; --ok-bg:rgba(46,194,126,.16); --warn:#f8e45c; --warn-bg:rgba(246,211,45,.14);
+  --radius:14px; --radius-sm:9px;
+  --font:"Cantarell","Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"Source Code Pro","DejaVu Sans Mono","Ubuntu Mono",monospace;
+  --header:rgba(46,46,50,.92); --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);
+  --t-bg:#1e1e1e; --t-bar:#303030; --t-text:#ffffff; --t-dim:#9a9996;
+  --t-k:#729fcf; --t-user:#8ae234; --t-path:#729fcf; --t-cmd:#ffffff; --t-str:#e9b96e;
+  --top-offset:32px; --bottom-offset:0px;
+  color-scheme:dark;
+}
+html[data-os="windows"]{
+  --bg:#f3f3f3; --surface:#ffffff; --surface-2:#f9f9f9; --border:rgba(0,0,0,.09);
+  --text:#1a1a1a; --muted:#5c5c5c; --accent:#005fb8; --accent-bg:#005fb8; --accent-fg:#fff;
+  --ok:#0f7b0f; --ok-bg:#dff6dd; --warn:#9d5d00; --warn-bg:#fff4ce;
+  --radius:8px; --radius-sm:5px;
+  --font:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --mono:"Cascadia Mono","Cascadia Code",Consolas,"Source Code Pro",monospace;
+  --header:rgba(243,243,243,.86); --shadow:0 2px 4px rgba(0,0,0,.04),0 8px 16px rgba(0,0,0,.06);
+  --t-bg:#0c0c0c; --t-bar:#202020; --t-text:#cccccc; --t-dim:#767676;
+  --t-k:#16c60c; --t-user:#cccccc; --t-path:#cccccc; --t-cmd:#f9f1a5; --t-str:#61d6d6;
+  --top-offset:0px; --bottom-offset:52px;
+  color-scheme:light;
+}
+
+/* ============ TAAL ============ */
+html[data-lang="nl"] .en, html[data-lang="en"] .nl{display:none !important}
+
+/* ============ BASIS ============ */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--top-offset) + 72px)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:16px;line-height:1.6;
+  padding-top:var(--top-offset);padding-bottom:var(--bottom-offset);transition:background .25s,color .25s}
+a{color:var(--accent)}
+img{max-width:100%;display:block}
+.skip{position:absolute;left:-9999px;top:0;z-index:100;background:var(--accent-bg);color:#fff;padding:8px 14px;border-radius:var(--radius-sm)}
+.skip:focus{left:12px;top:12px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* ============ GNOME TOPBAR ============ */
+.gnome-bar{display:none;position:fixed;inset:0 0 auto 0;height:32px;background:#000;color:#fff;z-index:60;
+  font:700 13.5px/32px var(--font);padding:0 8px;align-items:center;justify-content:space-between}
+html[data-os="linux"] .gnome-bar{display:flex}
+.gnome-bar button{all:unset;cursor:pointer;padding:0 12px;border-radius:999px;height:24px;line-height:24px;display:inline-flex;align-items:center;gap:6px}
+.gnome-bar button:hover,.gnome-bar button:focus-visible{background:rgba(255,255,255,.16)}
+.activities-dots{display:inline-flex;gap:4px;align-items:center}
+.activities-dots i{width:7px;height:7px;border-radius:50%;background:#fff;opacity:.55}
+.activities-dots i:first-child{width:28px;border-radius:4px;opacity:1}
+.gnome-clock{position:absolute;left:50%;transform:translateX(-50%)}
+.gnome-tray{display:flex;gap:10px;align-items:center;padding-right:6px}
+.gnome-tray svg{width:15px;height:15px;fill:#fff}
+
+/* ============ WINDOWS TASKBAR ============ */
+.taskbar{display:none;position:fixed;inset:auto 0 0 0;height:52px;z-index:60;background:rgba(238,238,238,.85);
+  backdrop-filter:blur(30px) saturate(1.4);-webkit-backdrop-filter:blur(30px) saturate(1.4);border-top:1px solid rgba(0,0,0,.08);
+  align-items:center;justify-content:center}
+html[data-os="windows"] .taskbar{display:flex}
+.taskbar-apps{display:flex;gap:4px}
+.taskbar-apps button{all:unset;cursor:pointer;width:42px;height:42px;border-radius:5px;display:grid;place-items:center;position:relative}
+.taskbar-apps button:hover,.taskbar-apps button:focus-visible{background:rgba(255,255,255,.75);box-shadow:0 0 0 1px rgba(0,0,0,.05)}
+.taskbar-apps button.active::after{content:"";position:absolute;bottom:2px;left:50%;transform:translateX(-50%);width:16px;height:3px;border-radius:2px;background:#005fb8}
+.taskbar-apps svg{width:24px;height:24px}
+.tray{position:absolute;right:12px;top:0;bottom:0;display:flex;align-items:center;gap:14px;font-size:12px;color:#1a1a1a}
+.tray-time{text-align:right;line-height:1.35}
+.tray svg{width:16px;height:16px;fill:#1a1a1a}
+@media (max-width:640px){.tray .tray-icons{display:none}}
+
+/* ============ HEADER ============ */
+header.site{position:sticky;top:var(--top-offset);z-index:50;background:var(--header);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border)}
+.head-row{display:flex;align-items:center;gap:16px;min-height:60px}
+.brand{font-family:var(--mono);font-weight:600;text-decoration:none;color:var(--text);white-space:nowrap;font-size:15px}
+.brand b{color:var(--accent)}
+nav.main{display:flex;gap:2px;margin-left:auto}
+nav.main a{color:var(--text);text-decoration:none;padding:6px 11px;border-radius:var(--radius-sm);font-size:14.5px;opacity:.9}
+nav.main a:hover{background:var(--surface-2);opacity:1}
+.toggles{display:flex;gap:8px;align-items:center}
+.seg{display:inline-flex;background:var(--surface-2);border:1px solid var(--border);border-radius:999px;padding:3px}
+html[data-os="windows"] .seg{border-radius:6px}
+.seg button{all:unset;cursor:pointer;font-size:13px;font-weight:700;padding:5px 11px;border-radius:999px;display:inline-flex;align-items:center;gap:6px;color:var(--muted)}
+html[data-os="windows"] .seg button{border-radius:4px;font-weight:600}
+.seg button[aria-pressed="true"]{background:var(--accent-bg);color:var(--accent-fg)}
+.seg button:focus-visible{outline:2px solid var(--accent)}
+.seg svg{width:14px;height:14px;fill:currentColor}
+.menu-btn{all:unset;display:none;cursor:pointer;padding:8px;border-radius:var(--radius-sm)}
+.menu-btn svg{width:22px;height:22px;fill:var(--text)}
+@media (max-width:920px){
+  nav.main{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--surface);border-bottom:1px solid var(--border);padding:8px 20px 14px}
+  nav.main.open{display:flex}
+  .menu-btn{display:inline-flex;margin-left:auto}
+  .head-row{flex-wrap:nowrap}
+}
+@media (max-width:520px){.brand .long{display:none}.seg button span.lbl{display:none}.brand{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:13px}.head-row{gap:8px}.menu-btn{margin-left:0}.seg button{padding:5px 9px}}
+
+/* ============ HERO ============ */
+.hero{padding:56px 0 40px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:start}
+@media (max-width:920px){.hero-grid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:520px){.t-tab{min-width:0;flex:1}.t-winctl span{width:36px}.t-plus{display:none}}
+.me{display:flex;gap:20px;align-items:center;margin-bottom:18px}
+.me img{width:112px;height:112px;border-radius:50%;object-fit:cover;border:3px solid var(--surface);box-shadow:var(--shadow)}
+html[data-os="windows"] .me img{border-radius:12px}
+.pill{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;background:var(--ok-bg);color:var(--ok);padding:4px 12px;border-radius:999px}
+.pill::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;box-shadow:0 0 0 3px color-mix(in srgb,currentColor 25%,transparent)}
+h1{font-size:clamp(2.1rem,4.6vw,3.2rem);line-height:1.1;margin:10px 0 6px;letter-spacing:-.01em}
+.role{font-size:1.2rem;color:var(--accent);font-weight:700;margin:0 0 14px}
+.lead{font-size:1.06rem;color:var(--muted);max-width:56ch;margin:0 0 22px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:var(--radius-sm);font:700 14.5px var(--font);text-decoration:none;cursor:pointer;
+  border:1px solid var(--border);background:var(--surface);color:var(--text)}
+html[data-os="linux"] .btn{border-radius:999px}
+.btn.primary{background:var(--accent-bg);color:var(--accent-fg);border-color:transparent}
+.btn:hover{filter:brightness(1.08)}
+.btn svg{width:17px;height:17px;fill:currentColor}
+.facts{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:20px;font-size:14px;color:var(--muted)}
+
+/* ============ TERMINAL ============ */
+.term{border-radius:var(--radius);overflow:hidden;background:var(--t-bg);box-shadow:0 12px 40px rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.08)}
+html[data-os="windows"] .term{border-radius:8px;border-color:rgba(0,0,0,.25)}
+.t-bar{background:var(--t-bar);height:44px;display:flex;align-items:center;position:relative;color:#fff;font-size:13.5px;user-select:none}
+/* GNOME Console headerbar */
+.t-gnome{display:none;width:100%;justify-content:center;font-weight:700}
+html[data-os="linux"] .t-gnome{display:flex}
+.t-gnome .ctrls{position:absolute;right:10px;display:flex;gap:8px}
+.t-gnome .ctrls span{width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.1);display:grid;place-items:center}
+.t-gnome .ctrls svg{width:10px;height:10px;stroke:#fff;stroke-width:2;fill:none}
+.t-gnome .left{position:absolute;left:10px;display:flex;gap:6px}
+.t-gnome .left span{width:32px;height:28px;border-radius:7px;display:grid;place-items:center;background:rgba(255,255,255,.07)}
+.t-gnome .left svg{width:14px;height:14px;fill:#fff}
+/* Windows Terminal tabbar */
+.t-win{display:none;width:100%;height:100%;align-items:flex-end}
+html[data-os="windows"] .t-win{display:flex}
+.t-tab{background:var(--t-bg);height:34px;margin-left:8px;padding:0 12px;display:flex;align-items:center;gap:8px;border-radius:7px 7px 0 0;font-size:12.5px;min-width:200px}
+.t-tab svg{width:14px;height:14px}
+.t-tab .x{margin-left:auto;opacity:.6}
+.t-plus{height:34px;width:34px;display:grid;place-items:center;opacity:.7}
+.t-winctl{margin-left:auto;display:flex;align-self:flex-start;height:32px}
+.t-winctl span{width:46px;height:32px;display:grid;place-items:center}
+.t-winctl span:last-child:hover{background:#c42b1c}
+.t-winctl svg{width:10px;height:10px;stroke:#fff;fill:none;stroke-width:1}
+.t-body{font-family:var(--mono);font-size:13.5px;line-height:1.55;color:var(--t-text);padding:14px 16px 16px;height:420px;overflow:auto;white-space:pre-wrap;word-break:break-word;cursor:text}
+@media (max-width:520px){.t-body{font-size:12.5px;height:380px;padding:12px}}
+.t-body a{color:var(--t-str)}
+.t-line{min-height:1.55em}
+.p-user{color:var(--t-user);font-weight:600}
+.p-path{color:var(--t-path);font-weight:600}
+html[data-os="windows"] .p-user,html[data-os="windows"] .p-path{font-weight:400}
+.c{color:var(--t-cmd)}
+.k{color:var(--t-k);font-weight:600}
+html[data-os="windows"] .k{font-weight:400}
+.d{color:var(--t-dim)}
+.s{color:var(--t-str)}
+.err{color:#ff7b72}
+.swatch{display:inline-block;width:2.2ch;height:1.1em;vertical-align:-2px}
+.t-input-row{display:flex;flex-wrap:wrap}
+.t-body .pre{white-space:pre;overflow-x:auto;display:block}
+.t-input{all:unset;flex:1;min-width:6ch;color:var(--t-cmd);caret-color:var(--t-text);font:inherit}
+.cursor{display:inline-block;width:.6em;height:1.1em;background:var(--t-text);vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.t-cmds{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.t-cmds button{font:600 12.5px var(--mono);padding:6px 11px;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--surface);color:var(--text);cursor:pointer}
+.t-cmds button:hover{border-color:var(--accent);color:var(--accent)}
+.t-hint{font-size:12.5px;color:var(--muted);margin-top:8px}
+
+/* ============ SECTIES ============ */
+section{padding:56px 0}
+section + section{border-top:1px solid var(--border)}
+.eyebrow{font-family:var(--mono);font-size:13px;color:var(--accent);margin:0 0 4px}
+h2{font-size:clamp(1.6rem,3vw,2.1rem);margin:0 0 22px;line-height:1.2}
+h3{font-size:1.12rem;margin:0 0 4px;line-height:1.3}
+.prose{max-width:72ch;color:var(--muted)}
+.prose p{margin:0 0 14px}
+.prose strong{color:var(--text)}
+.grid{display:grid;gap:16px}
+.g4{grid-template-columns:repeat(4,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+@media (max-width:1000px){.g4{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.g4,.g2,.g3{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+html[data-os="linux"] .card{box-shadow:none}
+.card p{margin:6px 0 0;color:var(--muted);font-size:15px}
+.icon{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--accent-bg) 18%,transparent);margin-bottom:12px}
+.icon svg{width:22px;height:22px;fill:var(--accent)}
+.traits{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+
+/* Tijdlijn */
+.timeline{position:relative;margin:0;padding:0;list-style:none}
+.timeline>li{position:relative;padding:0 0 26px 30px}
+.timeline>li::before{content:"";position:absolute;left:6px;top:8px;bottom:-8px;width:2px;background:var(--border)}
+.timeline>li:last-child::before{display:none}
+.timeline>li::after{content:"";position:absolute;left:0;top:6px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--accent-bg)}
+.when{font-family:var(--mono);font-size:13px;color:var(--muted)}
+.org{color:var(--accent);font-weight:700}
+.timeline ul{list-style:disc;margin:8px 0 0;padding-left:18px;color:var(--muted);font-size:15px}
+.cols{display:grid;grid-template-columns:1.5fr 1fr;gap:40px}
+@media (max-width:860px){.cols{grid-template-columns:1fr}}
+.sub{font-size:1rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 16px}
+
+/* Projecten */
+.proj{display:flex;flex-direction:column}
+.proj-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;margin-bottom:6px}
+.badge{font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.badge.busy{background:var(--warn-bg);color:var(--warn)}
+.badge.done{background:var(--ok-bg);color:var(--ok)}
+.meta{font-size:13.5px;color:var(--muted);margin:0 0 10px}
+.proj h4{font-size:13px;text-transform:uppercase;letter-spacing:.06em;margin:14px 0 4px;color:var(--text)}
+.proj ul{margin:0;padding-left:18px;color:var(--muted);font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:14px}
+.chip{font-family:var(--mono);font-size:12px;padding:3px 9px;border-radius:999px;background:var(--surface-2);border:1px solid var(--border);color:var(--text)}
+html[data-os="windows"] .chip{border-radius:4px}
+.skill-group h3{margin-bottom:10px}
+.skill-group .chips{padding-top:0}
+.list-plain{list-style:none;margin:0;padding:0}
+.list-plain li{padding:12px 0;border-bottom:1px solid var(--border)}
+.list-plain li:last-child{border-bottom:0}
+.stat{font-family:var(--mono);color:var(--accent);font-weight:600}
+
+/* Contact */
+.contact-card{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
+.mailline{font-family:var(--mono);font-size:1.05rem;word-break:break-all}
+.copied{font-size:13px;color:var(--ok);margin-left:8px}
+footer{padding:28px 0 40px;color:var(--muted);font-size:13.5px;border-top:1px solid var(--border)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
+
+/* ============ PRINT / PDF ============ */
+@media print{
+  html[data-os]{--bg:#fff;--surface:#fff;--surface-2:#f4f4f4;--text:#000;--muted:#333;--accent:#1a4f8f;--accent-bg:#1a4f8f;--border:#ccc}
+  body{padding:0;font-size:11pt}
+  .gnome-bar,.taskbar,header.site,.term-wrap,.btns,.skip,.copy-btn,footer{display:none !important}
+  .hero{padding:0 0 12px}.hero-grid{display:block}
+  section{padding:14px 0;break-inside:auto}
+  .card,.timeline li{break-inside:avoid;box-shadow:none}
+  a{color:#000;text-decoration:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main"><span class="nl">Naar inhoud</span><span class="en">Skip to content</span></a>
+
+<!-- GNOME top bar (Linux-modus) -->
+<div class="gnome-bar" aria-hidden="false">
+  <button type="button" data-go="top" aria-label="Activiteiten"><span class="activities-dots"><i></i><i></i><i></i></span></button>
+  <span class="gnome-clock" id="gnomeClock"></span>
+  <span class="gnome-tray" aria-hidden="true">
+    <svg viewBox="0 0 16 16"><path d="M8 2.5C5.2 2.5 2.6 3.6.7 5.5L8 14l7.3-8.5C13.4 3.6 10.8 2.5 8 2.5z"/></svg>
+    <svg viewBox="0 0 16 16"><path d="M2 6h3l4-3.5v11L5 10H2zM11 5.2a4 4 0 0 1 0 5.6l-.9-.9a2.7 2.7 0 0 0 0-3.8z"/></svg>
+    <svg viewBox="0 0 16 16"><path d="M3 4h9a1 1 0 0 1 1 1v1h1v4h-1v1a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zm1 2v4h6V6z"/></svg>
+  </span>
+</div>
+
+<header class="site">
+  <div class="wrap head-row">
+    <a class="brand" href="#top" id="brand">przemek<b>@</b>debian<span class="long">:~$</span></a>
+    <nav class="main" id="mainNav" aria-label="Hoofdmenu">
+      <a href="#over-mij"><span class="nl">Over mij</span><span class="en">About</span></a>
+      <a href="#ervaring"><span class="nl">Ervaring</span><span class="en">Experience</span></a>
+      <a href="#projecten"><span class="nl">Projecten</span><span class="en">Projects</span></a>
+      <a href="#skills">Skills</a>
+      <a href="#opleiding"><span class="nl">Opleiding</span><span class="en">Education</span></a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="toggles">
+      <div class="seg" role="group" aria-label="Besturingssysteem / Operating system">
+        <button type="button" data-os-set="linux" aria-pressed="true" title="Debian / GNOME">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1C5.8 1 4.6 2.8 4.6 5c0 1 .2 1.7-.5 2.8C3.2 9.1 2 10.6 2.6 12.4c.3.8 1.2.9 1.6 1.4.6.8 1.6 1.2 3.8 1.2s3.2-.4 3.8-1.2c.4-.5 1.3-.6 1.6-1.4.6-1.8-.6-3.3-1.5-4.6-.7-1.1-.5-1.8-.5-2.8C11.4 2.8 10.2 1 8 1zm-1.4 3a.7.7 0 1 1 0 1.4.7.7 0 0 1 0-1.4zm2.8 0a.7.7 0 1 1 0 1.4.7.7 0 0 1 0-1.4zM8 6.2l1.3.8L8 7.9 6.7 7z"/></svg>
+          <span class="lbl">Linux</span></button>
+        <button type="button" data-os-set="windows" aria-pressed="false" title="Windows 11">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 1h6.5v6.5H1zM8.5 1H15v6.5H8.5zM1 8.5h6.5V15H1zM8.5 8.5H15V15H8.5z"/></svg>
+          <span class="lbl">Windows</span></button>
+      </div>
+      <div class="seg" role="group" aria-label="Taal / Language">
+        <button type="button" data-lang-set="nl" aria-pressed="true">NL</button>
+        <button type="button" data-lang-set="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+    <button class="menu-btn" type="button" id="menuBtn" aria-expanded="false" aria-controls="mainNav" aria-label="Menu">
+      <svg viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+<!-- ============ HERO ============ -->
+<div class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="me">
+        <img src="foto.jpg" alt="Foto van Przemek Garbowski" width="112" height="112">
+        <div>
+          <span class="pill"><span class="nl">Op zoek naar een afstudeerstage</span><span class="en">Looking for a graduation internship</span></span>
+        </div>
+      </div>
+      <h1>Przemek Garbowski</h1>
+      <p class="role">Security student · Blue Team</p>
+      <p class="lead nl">HBO-ICT-student aan Fontys Tilburg met een achtergrond als datacenter engineer en systeembeheerder. Ik ken infrastructuur van binnenuit en richt me nu op het verdedigen ervan: detectie, monitoring en incident response.</p>
+      <p class="lead en">HBO-ICT student at Fontys Tilburg with a background as a datacenter engineer and system administrator. I know infrastructure from the inside, and now I focus on defending it: detection, monitoring and incident response.</p>
+      <div class="btns">
+        <a class="btn primary js-mail" href="#contact">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm9 7.2L4.4 7H4v.6l8 5.5 8-5.5V7h-.4z"/></svg>
+          <span class="nl">Mail mij</span><span class="en">Email me</span></a>
+        <a class="btn" href="https://www.linkedin.com/in/przemek-garbowski-70b712237/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.3 0-2.9-1.8-2.9s-2 1.4-2 2.8V21h-4z"/></svg>
+          LinkedIn</a>
+        <button class="btn" type="button" id="printBtn">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h12v5H6zM4 8h16a2 2 0 0 1 2 2v6h-4v6H6v-6H2v-6a2 2 0 0 1 2-2zm4 8v4h8v-4z"/></svg>
+          <span class="nl">Opslaan als PDF</span><span class="en">Save as PDF</span></button>
+      </div>
+      <div class="facts">
+        <span>📍 Rijen, NL</span>
+        <span>🎓 HBO-ICT · Fontys Tilburg</span>
+        <span>🗣️ <span class="nl">Pools · Nederlands · Engels</span><span class="en">Polish · Dutch · English</span></span>
+      </div>
+    </div>
+
+    <div class="term-wrap" id="terminal">
+      <div class="term">
+        <div class="t-bar">
+          <div class="t-gnome">
+            <div class="left" aria-hidden="true"><span><svg viewBox="0 0 16 16"><path d="M7 2h2v5h5v2H9v5H7V9H2V7h5z"/></svg></span></div>
+            <span>przemek@debian: ~</span>
+            <div class="ctrls" aria-hidden="true">
+              <span><svg viewBox="0 0 10 10"><path d="M1 5h8"/></svg></span>
+              <span><svg viewBox="0 0 10 10"><path d="M1 1l8 8M9 1L1 9"/></svg></span>
+            </div>
+          </div>
+          <div class="t-win" aria-hidden="true">
+            <div class="t-tab">
+              <svg viewBox="0 0 16 16"><rect width="16" height="16" rx="3" fill="#2671be"/><path d="M4 4.5l4 3.5-4 3.5M8.5 11.5H12" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>
+              <span>PowerShell</span><span class="x">✕</span>
+            </div>
+            <div class="t-plus">+</div>
+            <div class="t-winctl">
+              <span><svg viewBox="0 0 10 10"><path d="M0 5h10"/></svg></span>
+              <span><svg viewBox="0 0 10 10"><rect x=".5" y=".5" width="9" height="9"/></svg></span>
+              <span><svg viewBox="0 0 10 10"><path d="M0 0l10 10M10 0L0 10"/></svg></span>
+            </div>
+          </div>
+        </div>
+        <div class="t-body" id="tBody" aria-live="polite" tabindex="0"></div>
+      </div>
+      <div class="t-cmds" id="tCmds" aria-label="Commando's"></div>
+      <p class="t-hint"><span class="nl">Klik op een commando of typ zelf in de terminal (probeer <code>help</code>).</span><span class="en">Click a command or type in the terminal yourself (try <code>help</code>).</span></p>
+    </div>
+  </div>
+</div>
+
+<!-- ============ OVER MIJ ============ -->
+<section id="over-mij">
+  <div class="wrap">
+    <p class="eyebrow" data-nl="over-mij" data-en="about"></p>
+    <h2><span class="nl">Over mij</span><span class="en">About me</span></h2>
+    <div class="prose nl">
+      <p>Ik ben Przemek, ik woon in Rijen en studeer HBO-ICT aan Fontys in Tilburg met de specialisatie <strong>Security / Blue Teaming</strong>. Mijn basis ligt in de infrastructuur: via MBO-opleidingen bij ROC Tilburg en verschillende stages groeide ik door tot <strong>junior datacenter engineer en systeembeheerder bij Hosting2GO</strong>, waar ik meewerkte aan het beheer van ruim 250 servers.</p>
+      <p>Bij die webhoster kwam ik ook in aanraking met de securitykant, bijvoorbeeld bij het analyseren en herstellen van een gehackte WordPress-website. Dat maakte me nieuwsgierig naar de verdedigende kant van IT. Nu bouw ik een SIEM in een eigen labomgeving, werk ik met MITRE ATT&amp;CK en D3FEND en ben ik captain van het CTF-team <strong>Ctrl.Alt.Defend</strong> op Hack The Box.</p>
+      <p>Mijn doel: doorgroeien naar <strong>SOC-analist</strong> en later <strong>cybersecurity engineer</strong>. Buiten IT ben ik klimtrainer bij Neoliet en sleutel ik graag aan Raspberry Pi's.</p>
+    </div>
+    <div class="prose en">
+      <p>I'm Przemek, I live in Rijen and study HBO-ICT at Fontys in Tilburg, specialising in <strong>Security / Blue Teaming</strong>. My foundation is infrastructure: through vocational IT programmes at ROC Tilburg and several internships, I grew into a <strong>junior datacenter engineer and system administrator at Hosting2GO</strong>, where I helped manage more than 250 servers.</p>
+      <p>At that hosting company I also got involved in the security side, for example analysing and recovering a hacked WordPress website. That made me curious about the defensive side of IT. Today I'm building a SIEM in my own lab environment, working with MITRE ATT&amp;CK and D3FEND, and I captain the CTF team <strong>Ctrl.Alt.Defend</strong> on Hack The Box.</p>
+      <p>My goal: grow into a <strong>SOC analyst</strong> and later a <strong>cybersecurity engineer</strong>. Outside IT I'm a climbing coach at Neoliet and I like tinkering with Raspberry Pis.</p>
+    </div>
+    <div class="traits">
+      <span class="chip"><span class="nl">Gemotiveerd &amp; gedisciplineerd</span><span class="en">Motivated &amp; disciplined</span></span>
+      <span class="chip"><span class="nl">Helpt graag anderen</span><span class="en">Enjoys helping others</span></span>
+      <span class="chip"><span class="nl">Teamspeler</span><span class="en">Team player</span></span>
+      <span class="chip"><span class="nl">Doorzettingsvermogen</span><span class="en">Perseverance</span></span>
+    </div>
+
+    <h3 style="margin:40px 0 16px" class="sub"><span class="nl">Van serverrack tot SOC</span><span class="en">From server rack to SOC</span></h3>
+    <div class="grid g4">
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5zm-1 13.6l6-6-1.4-1.4-4.6 4.6-2.1-2.1L7.5 12z"/></svg></div>
+        <h3><span class="nl">Detectie &amp; monitoring</span><span class="en">Detection &amp; monitoring</span></h3>
+        <p class="nl">SIEM en network security monitoring: detectieregels, alerting en dashboards.</p>
+        <p class="en">SIEM and network security monitoring: detection rules, alerting and dashboards.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M10 2a8 8 0 0 1 6.3 12.9l5.4 5.4-1.4 1.4-5.4-5.4A8 8 0 1 1 10 2zm0 2a6 6 0 1 0 0 12 6 6 0 0 0 0-12z"/></svg></div>
+        <h3>Incident response</h3>
+        <p class="nl">Analyse en herstel na een compromittering, logging-design en MITRE ATT&amp;CK / D3FEND.</p>
+        <p class="en">Analysis and recovery after a compromise, logging design and MITRE ATT&amp;CK / D3FEND.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M3 3h18v6H3zm0 8h18v6H3zm2-6v2h2V5zm0 8v2h2v-2zM9 19h6v2H9z"/></svg></div>
+        <h3><span class="nl">Infrastructuur &amp; netwerk</span><span class="en">Infrastructure &amp; network</span></h3>
+        <p class="nl">Serverhardware, virtualisatie (VMware vCenter/ESXi, Proxmox) en netwerkbeheer.</p>
+        <p class="en">Server hardware, virtualisation (VMware vCenter/ESXi, Proxmox) and network management.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6zm8 1.5V8h4.5zM8 12h10v2H8zm0 4h10v2H8z"/></svg></div>
+        <h3><span class="nl">Wetgeving &amp; standaarden</span><span class="en">Law &amp; standards</span></h3>
+        <p class="nl">NIS2, NEN 7510 en architectuur met TOGAF, vertaald naar de praktijk.</p>
+        <p class="en">NIS2, NEN 7510 and architecture with TOGAF, translated into practice.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ERVARING ============ -->
+<section id="ervaring">
+  <div class="wrap">
+    <p class="eyebrow" data-nl="ervaring" data-en="experience"></p>
+    <h2><span class="nl">Ervaring</span><span class="en">Experience</span></h2>
+    <div class="cols">
+      <div>
+        <h3 class="sub">IT</h3>
+        <ol class="timeline">
+          <li>
+            <div class="when"><span class="nl">feb 2025 – jun 2025</span><span class="en">Feb 2025 – Jun 2025</span></div>
+            <h3><span class="nl">Stagiair ICT-Specialist</span><span class="en">ICT Specialist intern</span></h3>
+            <div class="org">Elisabeth-TweeSteden Ziekenhuis (ETZ)</div>
+            <ul><li class="nl">Afstudeerstage in de ICT-omgeving van een ziekenhuis.</li><li class="en">Graduation internship in a hospital's IT environment.</li></ul>
+          </li>
+          <li>
+            <div class="when"><span class="nl">jul 2023 – feb 2025</span><span class="en">Jul 2023 – Feb 2025</span></div>
+            <h3>Junior Datacenter Engineer / <span class="nl">Systeembeheerder</span><span class="en">System administrator</span></h3>
+            <div class="org">Hosting2GO</div>
+            <ul class="nl"><li>Mede verantwoordelijk voor het beheer van 250+ servers</li><li>Hardware-installatie en onderhoud</li><li>Servervirtualisatie (Dell, VMware vCenter / ESXi)</li><li>Netwerkbeheer</li><li>Probleemoplossing en storingen</li></ul>
+            <ul class="en"><li>Shared responsibility for managing 250+ servers</li><li>Hardware installation and maintenance</li><li>Server virtualisation (Dell, VMware vCenter / ESXi)</li><li>Network management</li><li>Troubleshooting and incidents</li></ul>
+          </li>
+          <li>
+            <div class="when"><span class="nl">aug 2022 – jul 2023</span><span class="en">Aug 2022 – Jul 2023</span></div>
+            <h3><span class="nl">Stagiair Systeembeheer</span><span class="en">System administration intern</span></h3>
+            <div class="org">Hosting2GO</div>
+            <ul class="nl"><li>Helpdesk en systeembeheer bij een webhostingbedrijf</li><li>Analyse en herstel van een gehackte WordPress-website</li></ul>
+            <ul class="en"><li>Helpdesk and system administration at a web hosting company</li><li>Analysis and recovery of a hacked WordPress website</li></ul>
+          </li>
+          <li>
+            <div class="when"><span class="nl">mrt 2021 – aug 2022</span><span class="en">Mar 2021 – Aug 2022</span></div>
+            <h3><span class="nl">ICT-medewerker</span><span class="en">IT employee</span></h3>
+            <div class="org">Hulpstation</div>
+          </li>
+          <li>
+            <div class="when"><span class="nl">aug 2019 – jul 2020</span><span class="en">Aug 2019 – Jul 2020</span></div>
+            <h3><span class="nl">Stagiair ICT-servicedesk</span><span class="en">IT service desk intern</span></h3>
+            <div class="org">Onderwijsgroep Tilburg</div>
+          </li>
+        </ol>
+      </div>
+      <div>
+        <h3 class="sub"><span class="nl">Overige ervaring</span><span class="en">Other experience</span></h3>
+        <ol class="timeline">
+          <li>
+            <div class="when"><span class="nl">aug 2025 – heden</span><span class="en">Aug 2025 – present</span></div>
+            <h3><span class="nl">Klimtrainer</span><span class="en">Climbing coach</span></h3>
+            <div class="org">Neoliet Tilburg</div>
+            <ul><li class="nl">Training aan jeugd (12–18) en gevorderde volwassenen</li><li class="en">Coaching youth (12–18) and advanced adults</li></ul>
+          </li>
+          <li>
+            <div class="when"><span class="nl">jul 2025 – okt 2026</span><span class="en">Jul 2025 – Oct 2026</span></div>
+            <h3><span class="nl">Tuincentrummedewerker</span><span class="en">Garden centre employee</span></h3>
+            <div class="org">Avri Bloem en Tuincentrum, Dongen</div>
+          </li>
+          <li>
+            <div class="when"><span class="nl">okt 2017 – jul 2018</span><span class="en">Oct 2017 – Jul 2018</span></div>
+            <h3><span class="nl">Assistent installatie- en constructietechniek</span><span class="en">Installation &amp; construction assistant</span></h3>
+            <div class="org">Kermad Machinebouw BV</div>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROJECTEN ============ -->
+<section id="projecten">
+  <div class="wrap">
+    <p class="eyebrow" data-nl="projecten" data-en="projects"></p>
+    <h2><span class="nl">Projecten &amp; case studies</span><span class="en">Projects &amp; case studies</span></h2>
+    <div class="grid g2">
+
+      <article class="card proj">
+        <div class="proj-top"><h3><span class="nl">SIEM in een eigen SOC-lab</span><span class="en">SIEM in a self-built SOC lab</span></h3><span class="badge busy"><span class="nl">Bezig</span><span class="en">In progress</span></span></div>
+        <p class="meta"><span class="nl">Persoonlijk onderzoeksproject · Fontys · 2026</span><span class="en">Personal research project · Fontys · 2026</span></p>
+        <p class="nl">Samen met een medestudent bouw ik een SIEM-oplossing op een gedeeld labnetwerk. Hij doet de back-end (log-intake, normalisatie, correlatie), ik de front-end.</p>
+        <p class="en">Together with a fellow student I'm building a SIEM solution on a shared lab network. He covers the back end (log intake, normalisation, correlation), I cover the front end.</p>
+        <h4><span class="nl">Mijn rol</span><span class="en">My role</span></h4>
+        <ul class="nl"><li>Detectie, alerting en visualisatie</li><li>Minimaal één eigen detectieregel ontwerpen en testen</li><li>Technische documentatie van de labomgeving</li></ul>
+        <ul class="en"><li>Detection, alerting and visualisation</li><li>Designing and testing at least one custom detection rule</li><li>Technical documentation of the lab environment</li></ul>
+        <h4>Lab</h4>
+        <ul class="nl"><li>UniFi-netwerk, 4 HP-servers met Proxmox, 4 Raspberry Pi's</li></ul>
+        <ul class="en"><li>UniFi network, 4 HP servers running Proxmox, 4 Raspberry Pis</li></ul>
+        <div class="chips"><span class="chip">SIEM</span><span class="chip">Security Onion</span><span class="chip">Proxmox</span><span class="chip">UniFi</span><span class="chip">Raspberry Pi</span></div>
+      </article>
+
+      <article class="card proj">
+        <div class="proj-top"><h3><span class="nl">Geautomatiseerde pentest door de cyber kill chain</span><span class="en">Automated pentest through the cyber kill chain</span></h3><span class="badge busy"><span class="nl">Bezig</span><span class="en">In progress</span></span></div>
+        <p class="meta"><span class="nl">Groepsproject · externe opdrachtgever (NDA) · 2026</span><span class="en">Group project · external client (NDA) · 2026</span></p>
+        <p class="nl">Met een team van zes studenten bouwen we een oplossing die automatisch alle stappen van de cyber kill chain doorloopt. We werken in Scrum-sprints en communiceren in het Engels met de opdrachtgever.</p>
+        <p class="en">In a team of six students we're building a solution that automatically runs through every step of the cyber kill chain. We work in Scrum sprints and communicate with the client in English.</p>
+        <h4><span class="nl">Mijn rol</span><span class="en">My role</span></h4>
+        <ul class="nl"><li>Keuzeanalyse voor repository-hosting (Forgejo)</li><li>Bijdragen aan sprint reviews en teamoverleg</li></ul>
+        <ul class="en"><li>Choice analysis for repository hosting (Forgejo)</li><li>Contributing to sprint reviews and team meetings</li></ul>
+        <div class="chips"><span class="chip">Cyber Kill Chain</span><span class="chip">Pentesting</span><span class="chip">Forgejo</span><span class="chip">Scrum</span></div>
+      </article>
+
+      <article class="card proj">
+        <div class="proj-top"><h3>Body of Knowledge: Blue Teaming</h3><span class="badge busy"><span class="nl">Bezig</span><span class="en">In progress</span></span></div>
+        <p class="meta"><span class="nl">Specialisatie Security · Fontys · 2026</span><span class="en">Security specialisation · Fontys · 2026</span></p>
+        <p class="nl">Vijf losstaande opdrachten, elk met een eigen use case, die ik afsluit met een live demonstratie.</p>
+        <p class="en">Five independent assignments, each with its own use case, which I conclude with a live demonstration.</p>
+        <h4><span class="nl">Onderwerpen</span><span class="en">Topics</span></h4>
+        <ul class="nl"><li>MITRE ATT&amp;CK + D3FEND</li><li>Network Security Monitoring</li><li>Logging-design</li><li>Wetgeving: NIS2</li><li>Analyse en herstel van een gehackte WordPress-site (geanonimiseerde case uit mijn hostingwerk)</li></ul>
+        <ul class="en"><li>MITRE ATT&amp;CK + D3FEND</li><li>Network Security Monitoring</li><li>Logging design</li><li>Legislation: NIS2</li><li>Analysis and recovery of a hacked WordPress site (anonymised case from my hosting work)</li></ul>
+        <div class="chips"><span class="chip">MITRE ATT&amp;CK</span><span class="chip">D3FEND</span><span class="chip">NSM</span><span class="chip">NIS2</span><span class="chip">Forensics</span></div>
+      </article>
+
+      <article class="card proj">
+        <div class="proj-top"><h3><span class="nl">Enterprise Architecture voor de zorg</span><span class="en">Enterprise architecture for healthcare</span></h3><span class="badge done"><span class="nl">Opgeleverd</span><span class="en">Delivered</span></span></div>
+        <p class="meta"><span class="nl">Studentproject · i.s.m. Amphia Ziekenhuis · 2026</span><span class="en">Student project · with Amphia Hospital · 2026</span></p>
+        <p class="nl">Analyse van IT-uitdagingen in de Nederlandse zorg: VMware/Broadcom-licentiekosten, afhankelijkheid van Amerikaanse cloud, legacy medische software en geopolitieke risico's in de keten.</p>
+        <p class="en">Analysis of IT challenges in Dutch healthcare: VMware/Broadcom licensing costs, dependency on US cloud, legacy medical software and geopolitical supply-chain risks.</p>
+        <h4><span class="nl">Mijn rol</span><span class="en">My role</span></h4>
+        <ul class="nl"><li>Onderzoeksrapport: Nextcloud als alternatief voor Microsoft 365 (eisen, architectuur, security-risico's, migratieaanpak)</li><li>Interviewvragen opgesteld langs de TOGAF-fasen, met NEN 7510 en NIS2</li></ul>
+        <ul class="en"><li>Research report: Nextcloud as an alternative to Microsoft 365 (requirements, architecture, security risks, migration approach)</li><li>Interview questions structured along the TOGAF phases, covering NEN 7510 and NIS2</li></ul>
+        <div class="chips"><span class="chip">TOGAF</span><span class="chip">Nextcloud</span><span class="chip">NEN 7510</span><span class="chip">NIS2</span></div>
+      </article>
+
+      <article class="card proj">
+        <div class="proj-top"><h3>CTF: Blueholmes (Hack The Box)</h3><span class="badge done"><span class="nl">Afgerond</span><span class="en">Completed</span></span></div>
+        <p class="meta"><span class="nl">Teamlead · Ctrl.Alt.Defend · 17–21 sep 2026</span><span class="en">Team lead · Ctrl.Alt.Defend · 17–21 Sep 2026</span></p>
+        <p class="nl">Als captain van ons CTF-team (focus: blue teaming en forensics) leidde ik het team door een vijfdaagse internationale CTF.</p>
+        <p class="en">As captain of our CTF team (focus: blue teaming and forensics) I led the team through a five-day international CTF.</p>
+        <h4><span class="nl">Resultaat</span><span class="en">Result</span></h4>
+        <ul class="nl"><li><span class="stat">#467</span> van 5.637 teams (top 10%)</li><li><span class="stat">52/111</span> challenges opgelost · <span class="stat">4.025</span> punten</li><li>Certificaat behaald</li></ul>
+        <ul class="en"><li><span class="stat">#467</span> of 5,637 teams (top 10%)</li><li><span class="stat">52/111</span> challenges solved · <span class="stat">4,025</span> points</li><li>Certificate earned</li></ul>
+        <div class="chips"><span class="chip">Hack The Box</span><span class="chip">Forensics</span><span class="chip">Blue Team</span></div>
+      </article>
+
+      <article class="card proj">
+        <div class="proj-top"><h3><span class="nl">Beheer van 250+ servers</span><span class="en">Managing 250+ servers</span></h3><span class="badge done"><span class="nl">2023–2025</span><span class="en">2023–2025</span></span></div>
+        <p class="meta"><span class="nl">Werk · Hosting2GO</span><span class="en">Work · Hosting2GO</span></p>
+        <p class="nl">In het datacenter van een webhoster werkte ik aan de fysieke en virtuele infrastructuur waar klantwebsites op draaien.</p>
+        <p class="en">In a web hosting company's datacenter I worked on the physical and virtual infrastructure that customer websites run on.</p>
+        <h4><span class="nl">Wat ik deed</span><span class="en">What I did</span></h4>
+        <ul class="nl"><li>Installatie en onderhoud van Dell-serverhardware</li><li>Virtualisatie met VMware vCenter / ESXi</li><li>Netwerkbeheer en het oplossen van storingen</li></ul>
+        <ul class="en"><li>Installing and maintaining Dell server hardware</li><li>Virtualisation with VMware vCenter / ESXi</li><li>Network management and resolving incidents</li></ul>
+        <div class="chips"><span class="chip">Dell</span><span class="chip">vCenter</span><span class="chip">ESXi</span><span class="chip">Datacenter</span></div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ SKILLS ============ -->
+<section id="skills">
+  <div class="wrap">
+    <p class="eyebrow" data-nl="skills" data-en="skills"></p>
+    <h2><span class="nl">Skills &amp; tools</span><span class="en">Skills &amp; tools</span></h2>
+    <div class="grid g3">
+      <div class="card skill-group"><h3>Security</h3>
+        <div class="chips"><span class="chip">SIEM</span><span class="chip">Security Onion</span><span class="chip">NSM</span><span class="chip">MITRE ATT&amp;CK</span><span class="chip">MITRE D3FEND</span><span class="chip">Logging design</span><span class="chip">Incident response</span><span class="chip">Forensics</span><span class="chip">Hack The Box</span></div></div>
+      <div class="card skill-group"><h3><span class="nl">Systemen &amp; virtualisatie</span><span class="en">Systems &amp; virtualisation</span></h3>
+        <div class="chips"><span class="chip">Linux (Debian)</span><span class="chip">VMware vCenter</span><span class="chip">ESXi</span><span class="chip">Proxmox VE</span><span class="chip">Dell servers</span><span class="chip">Raspberry Pi</span></div></div>
+      <div class="card skill-group"><h3><span class="nl">Netwerk</span><span class="en">Networking</span></h3>
+        <div class="chips"><span class="chip"><span class="nl">Netwerkbeheer</span><span class="en">Network management</span></span><span class="chip">UniFi</span><span class="chip">Cisco (NetAcad)</span></div></div>
+      <div class="card skill-group"><h3><span class="nl">Wetgeving &amp; standaarden</span><span class="en">Law &amp; standards</span></h3>
+        <div class="chips"><span class="chip">NIS2</span><span class="chip">NEN 7510</span><span class="chip">TOGAF</span></div></div>
+      <div class="card skill-group"><h3><span class="nl">Werkwijze &amp; tools</span><span class="en">Methods &amp; tools</span></h3>
+        <div class="chips"><span class="chip">Scrum</span><span class="chip">DOT-framework</span><span class="chip">Forgejo</span><span class="chip">Nextcloud</span></div></div>
+      <div class="card skill-group"><h3><span class="nl">Certificaten</span><span class="en">Certificates</span></h3>
+        <ul class="list-plain" style="font-size:15px">
+          <li>Cisco NetAcad · Introduction to Cybersecurity</li>
+          <li>Cisco NetAcad · Linux Unhatched</li>
+          <li>Cisco NetAcad · Networking Basics</li>
+          <li>Hack The Box · Blueholmes CTF <span class="nl">(team)</span><span class="en">(team)</span></li>
+        </ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ OPLEIDING ============ -->
+<section id="opleiding">
+  <div class="wrap">
+    <p class="eyebrow" data-nl="opleiding" data-en="education"></p>
+    <h2><span class="nl">Opleiding, talen &amp; interesses</span><span class="en">Education, languages &amp; interests</span></h2>
+    <div class="cols">
+      <ol class="timeline">
+        <li><div class="when"><span class="nl">2023 – heden</span><span class="en">2023 – present</span></div><h3>HBO-ICT</h3><div class="org">Fontys Hogescholen, Tilburg</div>
+          <ul><li class="nl">Specialisatie Security / Blue Teaming (SOC, NSM, forensics, beleid en frameworks)</li><li class="en">Specialisation Security / Blue Teaming (SOC, NSM, forensics, policy and frameworks)</li></ul></li>
+        <li><div class="when"><span class="nl">mei 2021 – 2023</span><span class="en">May 2021 – 2023</span></div><h3>Expert IT Systems and Devices</h3><div class="org">ROC Tilburg</div></li>
+        <li><div class="when"><span class="nl">aug 2020 – mei 2021</span><span class="en">Aug 2020 – May 2021</span></div><h3>Allround Medewerker IT Systems and Devices</h3><div class="org">ROC Tilburg</div></li>
+        <li><div class="when"><span class="nl">aug 2018 – jul 2020</span><span class="en">Aug 2018 – Jul 2020</span></div><h3>Medewerker ICT</h3><div class="org">ROC Tilburg</div></li>
+        <li><div class="when"><span class="nl">aug 2017 – jul 2018</span><span class="en">Aug 2017 – Jul 2018</span></div><h3>Assistent installatie en constructie</h3><div class="org">Entree, Tilburg</div></li>
+      </ol>
+      <div>
+        <div class="card" style="margin-bottom:16px">
+          <h3><span class="nl">Talen</span><span class="en">Languages</span></h3>
+          <ul class="list-plain">
+            <li><span class="nl">Pools · moedertaal</span><span class="en">Polish · native</span></li>
+            <li><span class="nl">Nederlands</span><span class="en">Dutch</span></li>
+            <li><span class="nl">Engels</span><span class="en">English</span></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3><span class="nl">Interesses</span><span class="en">Interests</span></h3>
+          <ul class="list-plain">
+            <li>🧗 <span class="nl">Klimmen: trainer bij Neoliet, ook dry tooling</span><span class="en">Climbing: coach at Neoliet, also dry tooling</span></li>
+            <li>🐠 <span class="nl">Aquaria</span><span class="en">Aquariums</span></li>
+            <li>🍓 <span class="nl">Experimenteren met Raspberry Pi</span><span class="en">Experimenting with Raspberry Pi</span></li>
+            <li>🚩 <span class="nl">CTF's met Ctrl.Alt.Defend</span><span class="en">CTFs with Ctrl.Alt.Defend</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact">
+  <div class="wrap">
+    <p class="eyebrow" data-nl="contact" data-en="contact"></p>
+    <h2>Contact</h2>
+    <div class="card contact-card">
+      <div>
+        <p class="nl" style="margin:0 0 8px;color:var(--muted)">Een stageplek, een vraag of gewoon sparren over blue teaming? Stuur me een bericht.</p>
+        <p class="en" style="margin:0 0 8px;color:var(--muted)">An internship, a question or just a chat about blue teaming? Send me a message.</p>
+        <div class="mailline"><a class="js-mail js-mail-text" href="#contact">przemyslaw.garbowski00 [at] gmail.com</a><button type="button" class="btn copy-btn" id="copyMail" style="margin-left:10px;padding:5px 12px;font-size:13px"><span class="nl">Kopieer</span><span class="en">Copy</span></button><span class="copied" id="copied" hidden><span class="nl">Gekopieerd ✓</span><span class="en">Copied ✓</span></span></div>
+      </div>
+      <div class="btns">
+        <a class="btn primary js-mail" href="#contact"><span class="nl">Stuur e-mail</span><span class="en">Send email</span></a>
+        <a class="btn" href="https://www.linkedin.com/in/przemek-garbowski-70b712237/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year">2026</span> Przemek Garbowski</span>
+    <span class="nl">Gemaakt met HTML, CSS en een beetje bash.</span><span class="en">Built with HTML, CSS and a bit of bash.</span>
+  </div>
+</footer>
+
+<!-- Windows taakbalk (Windows-modus) -->
+<div class="taskbar">
+  <div class="taskbar-apps">
+    <button type="button" data-go="top" aria-label="Start"><svg viewBox="0 0 24 24"><path fill="#0078d4" d="M2 2h9.5v9.5H2zM12.5 2H22v9.5h-9.5zM2 12.5h9.5V22H2zM12.5 12.5H22V22h-9.5z"/></svg></button>
+    <button type="button" data-go="terminal" class="active" aria-label="Terminal"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="18" rx="3" fill="#2b2b2b"/><path d="M6 8l4 4-4 4M11.5 16H17" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></button>
+    <button type="button" data-go="projecten" aria-label="Projecten"><svg viewBox="0 0 24 24"><path fill="#e8a317" d="M2 5a2 2 0 0 1 2-2h5l2 2h9a2 2 0 0 1 2 2v1H2z"/><path fill="#ffc83d" d="M2 8h20v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z"/></svg></button>
+    <button type="button" data-go="contact" aria-label="Contact"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2" fill="#0f6cbd"/><path d="M3 6l9 6.5L21 6" stroke="#fff" stroke-width="1.6" fill="none"/></svg></button>
+  </div>
+  <div class="tray">
+    <span class="tray-icons" aria-hidden="true">
+      <svg viewBox="0 0 16 16" style="vertical-align:middle;margin-right:8px"><path d="M8 2.5C5.2 2.5 2.6 3.6.7 5.5L8 14l7.3-8.5C13.4 3.6 10.8 2.5 8 2.5z"/></svg>
+      <svg viewBox="0 0 16 16" style="vertical-align:middle"><path d="M2 6h3l4-3.5v11L5 10H2z"/></svg>
+    </span>
+    <span class="tray-time" id="winClock"></span>
+  </div>
+</div>
+
+<script>
+(function(){
+"use strict";
+var root=document.documentElement;
+var MAIL=["przemyslaw.garbowski00","gmail.com"].join("@");
+var LI="https://www.linkedin.com/in/przemek-garbowski-70b712237/";
+var store={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------- e-mail (pas via JS opgebouwd, tegen spam-bots) ---------- */
+document.querySelectorAll(".js-mail").forEach(function(a){a.href="mailto:"+MAIL});
+document.querySelectorAll(".js-mail-text").forEach(function(a){a.textContent=MAIL});
+document.getElementById("copyMail").addEventListener("click",function(){
+  var done=function(){var c=document.getElementById("copied");c.hidden=false;setTimeout(function(){c.hidden=true},2000)};
+  if(navigator.clipboard){navigator.clipboard.writeText(MAIL).then(done,function(){prompt("E-mail:",MAIL)})}else{prompt("E-mail:",MAIL)}
+});
+document.getElementById("printBtn").addEventListener("click",function(){window.print()});
+document.getElementById("year").textContent=new Date().getFullYear();
+
+/* ---------- mobiel menu ---------- */
+var menuBtn=document.getElementById("menuBtn"),nav=document.getElementById("mainNav");
+menuBtn.addEventListener("click",function(){var o=nav.classList.toggle("open");menuBtn.setAttribute("aria-expanded",o)});
+nav.querySelectorAll("a").forEach(function(a){a.addEventListener("click",function(){nav.classList.remove("open");menuBtn.setAttribute("aria-expanded","false")})});
+
+/* ---------- navigatieknoppen in topbar/taakbalk ---------- */
+document.querySelectorAll("[data-go]").forEach(function(b){b.addEventListener("click",function(){
+  var t=b.getAttribute("data-go");
+  if(t==="top"){window.scrollTo({top:0,behavior:reduce?"auto":"smooth"});return}
+  var el=document.getElementById(t);if(el)el.scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"});
+  if(t==="terminal")setTimeout(focusInput,400);
+})});
+
+/* ---------- klokken ---------- */
+function clocks(){
+  var d=new Date(),l=lang()==="nl"?"nl-NL":"en-GB";
+  var wd=d.toLocaleDateString(l,{weekday:"short"}).replace(".","");
+  var dm=d.toLocaleDateString(l,{day:"numeric",month:"short"}).replace(".","");
+  var hm=d.toLocaleTimeString(l,{hour:"2-digit",minute:"2-digit"});
+  document.getElementById("gnomeClock").textContent=wd+" "+dm+"  "+hm;
+  document.getElementById("winClock").innerHTML=hm+"<br>"+d.toLocaleDateString(l,{day:"2-digit",month:"2-digit",year:"numeric"});
+}
+
+/* ---------- sectie-paden (~/over-mij  vs  C:\Users\Przemek\over-mij) ---------- */
+function paths(){
+  document.querySelectorAll(".eyebrow[data-nl]").forEach(function(e){
+    var p=e.getAttribute("data-"+lang());
+    e.textContent=os()==="linux"?"~/"+p:"C:\\Users\\Przemek\\"+p;
+  });
+  document.getElementById("brand").innerHTML=os()==="linux"?'przemek<b>@</b>debian<span class="long">:~$</span>':'<b>PS</b> C:\\Users\\Przemek<span class="long">&gt;</span>';
+}
+
+/* ================= TERMINAL ================= */
+var tBody=document.getElementById("tBody"),tCmds=document.getElementById("tCmds");
+function os(){return root.getAttribute("data-os")}
+function lang(){return root.getAttribute("data-lang")}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function L(nl,en){return lang()==="nl"?nl:en}
+function prompt_(){return os()==="linux"?'<span class="p-user">przemek@debian</span>:<span class="p-path">~</span>$ ':'PS C:\\Users\\Przemek&gt; '}
+
+/* key/value-blok: neofetch-stijl (Linux) of Format-List (PowerShell) */
+function kv(rows){
+  if(os()==="linux"){return rows.map(function(r){return '<span class="k">'+esc(r[0])+'</span>: '+r[1]}).join("\n")}
+  var w=Math.max.apply(null,rows.map(function(r){return r[0].length}));
+  return rows.map(function(r){return '<span class="k">'+esc(r[0]+" ".repeat(w-r[0].length))+' :</span> '+r[1]}).join("\n");
+}
+function records(list){ // meerdere records
+  if(os()==="linux"){return list.map(function(r){return '<span class="k">['+esc(r[0])+']</span> '+r[1]+(r[2]?'\n  <span class="d">'+r[2]+'</span>':'')}).join("\n")}
+  return list.map(function(r){return kv([[L("Periode","Period"),esc(r[0])],[L("Rol","Role"),r[1]],[L("Organisatie","Organisation"),r[2]||"-"]])}).join("\n\n");
+}
+function uptimeSince(){var s=new Date(2019,7,1),n=new Date();return Math.floor((n-s)/864e5)}
+
+var CMDS={
+ profiel:{linux:["neofetch","neofetch"],win:["Get-Profiel","Get-Profile"],run:function(){
+   var rows=[[L("Naam","Name"),"Przemek Garbowski"],["Rol",""],[L("Opleiding","Study"),"HBO-ICT · Fontys Tilburg"],[L("Specialisatie","Track"),"Security / Blue Teaming"],[L("Achtergrond","Background"),L("Datacenter engineer & systeembeheerder","Datacenter engineer & sysadmin")],[L("Locatie","Location"),"Rijen, NL"],[L("Doel","Goal"),L("SOC-analist → cybersecurity engineer","SOC analyst → cybersecurity engineer")],["Status",'<span class="s">'+L("op zoek naar een afstudeerstage","looking for a graduation internship")+'</span>']];
+   rows[1]=[L("Rol","Role"),"Security student"];
+   if(os()==="linux"){
+     rows=[["OS","Debian GNU/Linux (Security student)"]].concat(rows.slice(2));rows.splice(0,0,[L("Naam","Name"),"Przemek Garbowski"]);
+     rows.push(["Shell","bash"]);
+     var head='<span class="p-user">przemek</span>@<span class="p-user">debian</span>\n<span class="d">─────────────────</span>\n';
+     var sw='\n\n'+["#2e3436","#cc0000","#4e9a06","#c4a000","#3465a4","#75507b","#06989a","#d3d7cf"].map(function(c){return '<span class="swatch" style="background:'+c+'"></span>'}).join("");
+     return head+kv(rows)+sw;
+   }
+   return kv(rows);
+ }},
+ ervaring:{linux:["cat ervaring.txt","cat experience.txt"],win:["Get-Ervaring","Get-Experience"],run:function(){
+   return records([
+     [L("feb 2025 – jun 2025","Feb 2025 – Jun 2025"),L("Stagiair ICT-Specialist","ICT Specialist intern"),"Elisabeth-TweeSteden Ziekenhuis"],
+     [L("jul 2023 – feb 2025","Jul 2023 – Feb 2025"),L("Junior Datacenter Engineer / Systeembeheerder","Junior Datacenter Engineer / Sysadmin"),"Hosting2GO"],
+     [L("aug 2022 – jul 2023","Aug 2022 – Jul 2023"),L("Stagiair Systeembeheer","System administration intern"),"Hosting2GO"],
+     [L("mrt 2021 – aug 2022","Mar 2021 – Aug 2022"),L("ICT-medewerker","IT employee"),"Hulpstation"],
+     [L("aug 2019 – jul 2020","Aug 2019 – Jul 2020"),L("Stagiair ICT-servicedesk","IT service desk intern"),"Onderwijsgroep Tilburg"],
+     [L("aug 2025 – heden","Aug 2025 – present"),L("Klimtrainer","Climbing coach"),"Neoliet Tilburg"]
+   ]);
+ }},
+ projecten:{linux:["ls -l projecten/","ls -l projects/"],win:["Get-Projecten","Get-Projects"],run:function(){
+   var p=[["siem-soc-lab",L("bezig","in progress")],["pentest-kill-chain",L("bezig","in progress")],["bok-blue-teaming",L("bezig","in progress")],["ea-amphia-zorg",L("opgeleverd","delivered")],["ctf-blueholmes-htb",L("afgerond","completed")],["datacenter-250-servers","2023–2025"]];
+   if(os()==="linux"){return '<span class="d">total '+p.length+'</span>\n'+p.map(function(x){return 'drwxr-xr-x 2 przemek przemek 4096  <span class="k">'+esc(x[0])+'/</span>  <span class="d"># '+esc(x[1])+'</span>'}).join("\n")+'\n\n<span class="d">'+L("Details: scroll naar","Details: scroll to")+' <a href="#projecten">#projecten</a></span>'}
+   var w=Math.max.apply(null,p.map(function(x){return x[0].length}));
+   return '\n    '+L("Map","Directory")+': C:\\Users\\Przemek\\'+L("Projecten","Projects")+'\n\n<span class="k">Mode   Name'+" ".repeat(w-2)+'Status</span>\n<span class="k">----   ----'+" ".repeat(w-2)+'------</span>\n'+p.map(function(x){return 'd----  '+esc(x[0]+" ".repeat(w-x[0].length))+'  '+esc(x[1])}).join("\n")+'\n\n<span class="d">'+L("Details: scroll naar","Details: scroll to")+' <a href="#projecten">#projecten</a></span>';
+ }},
+ skills:{linux:["cat skills.txt","cat skills.txt"],win:["Get-Vaardigheden","Get-Skills"],run:function(){
+   return kv([["Security","SIEM, Security Onion, NSM, MITRE ATT&amp;CK, D3FEND, logging design, incident response, forensics"],
+     [L("Systemen","Systems"),"Linux (Debian), VMware vCenter/ESXi, Proxmox VE, Dell servers, Raspberry Pi"],
+     [L("Netwerk","Network"),L("netwerkbeheer","network management")+", UniFi, Cisco (NetAcad)"],
+     [L("Standaarden","Standards"),"NIS2, NEN 7510, TOGAF"],
+     [L("Werkwijze","Methods"),"Scrum, DOT-framework, Forgejo, Nextcloud"],
+     [L("Eigenschappen","Traits"),L("gemotiveerd, gedisciplineerd, teamspeler, doorzetter","motivated, disciplined, team player, persistent")]]);
+ }},
+ certs:{linux:["cat certificaten.txt","cat certifications.txt"],win:["Get-Certificaten","Get-Certifications"],run:function(){
+   return kv([["Cisco NetAcad","Introduction to Cybersecurity"],["Cisco NetAcad","Linux Unhatched"],["Cisco NetAcad","Networking Basics"],
+     ["Hack The Box",L("Blueholmes CTF – teamlead, #467 van 5.637 teams","Blueholmes CTF – team lead, #467 of 5,637 teams")]]);
+ }},
+ opleiding:{linux:["cat opleiding.txt","cat education.txt"],win:["Get-Opleiding","Get-Education"],run:function(){
+   return records([
+     [L("2023 – heden","2023 – present"),"HBO-ICT (Security / Blue Teaming)","Fontys Hogescholen, Tilburg"],
+     [L("mei 2021 – 2023","May 2021 – 2023"),"Expert IT Systems and Devices","ROC Tilburg"],
+     [L("aug 2020 – mei 2021","Aug 2020 – May 2021"),"Allround Medewerker IT Systems and Devices","ROC Tilburg"],
+     [L("aug 2018 – jul 2020","Aug 2018 – Jul 2020"),"Medewerker ICT","ROC Tilburg"],
+     [L("aug 2017 – jul 2018","Aug 2017 – Jul 2018"),"Assistent installatie en constructie","Entree, Tilburg"]
+   ]);
+ }},
+ talen:{linux:["locale -a","locale -a"],win:["Get-WinUserLanguageList","Get-WinUserLanguageList"],run:function(){
+   var t=[["pl_PL.UTF-8","pl-PL",L("Pools (moedertaal)","Polish (native)")],["nl_NL.UTF-8","nl-NL",L("Nederlands","Dutch")],["en_GB.UTF-8","en-GB",L("Engels","English")]];
+   if(os()==="linux")return t.map(function(x){return x[0]+'   <span class="d"># '+x[2]+'</span>'}).join("\n");
+   return t.map(function(x){return kv([["LanguageTag",x[1]],["LocalizedName",x[2]]])}).join("\n\n");
+ }},
+ uptime:{linux:["uptime","uptime"],win:["Get-Uptime","Get-Uptime"],run:function(){
+   var days=uptimeSince(),now=new Date().toLocaleTimeString("nl-NL");
+   if(os()==="linux")return ' '+now+' up '+days+' days,  1 user,  load average: '+L("studie, klimmen, CTF","study, climbing, CTF")+'\n<span class="d"># '+L("uptime in IT sinds mijn eerste stage (aug 2019)","uptime in IT since my first internship (Aug 2019)")+'</span>';
+   return kv([["Days",String(days)],["Hours","0"],["Minutes","0"],["Since","01-08-2019"]])+'\n<span class="d"># '+L("uptime in IT sinds mijn eerste stage","uptime in IT since my first internship")+'</span>';
+ }},
+ contact:{linux:["cat contact.txt","cat contact.txt"],win:["Get-Contact","Get-Contact"],run:function(){
+   return kv([["E-mail",'<a href="mailto:'+MAIL+'">'+MAIL+'</a>'],["LinkedIn",'<a href="'+LI+'" target="_blank" rel="noopener">linkedin.com/in/przemek-garbowski-70b712237</a>'],[L("Locatie","Location"),"Rijen, NL"]]);
+ }}
+};
+var ORDER=["profiel","ervaring","projecten","skills","certs","opleiding","talen","uptime","contact"];
+function cmdName(key){var c=CMDS[key][os()==="linux"?"linux":"win"];return lang()==="nl"?c[0]:c[1]}
+
+/* ---------- EASTER EGG: verborgen bestand (alleen zichtbaar met ls -a / -f / Get-ChildItem -Force) ---------- */
+var SECRET={nl:"Je gaat hier toch niets vinden...!",en:"You're not going to find anything here...!"};
+function secretName(){return lang()==="nl"?".geheim.txt":".secret.txt"}
+function secretFile(s){
+  var re=os()==="linux"?/^(cat|less|more|head|tail|bat|batcat)\s+(~\/|\.\/)?\.(geheim|secret)\.txt$/:/^(get-content|gc|cat|type)\s+(\.\\|\.\/|~\\|~\/)?\.(geheim|secret)\.txt$/;
+  return re.test(s)?esc(SECRET[lang()]):null;
+}
+function lsFiles(){
+  var en=lang()==="en",size=new TextEncoder().encode(SECRET[lang()]+"\n").length;
+  return [
+    {n:".",d:1,sz:4096,dot:1},{n:"..",d:1,sz:4096,dot:1,own:"root"},
+    {n:secretName(),sz:size,h:1},
+    {n:en?"certifications.txt":"certificaten.txt",sz:412},
+    {n:"contact.txt",sz:156},
+    {n:en?"education.txt":"opleiding.txt",sz:351},
+    {n:en?"experience.txt":"ervaring.txt",sz:698},
+    {n:en?"projects":"projecten",d:1,sz:4096},
+    {n:"skills.txt",sz:503}
+  ];
+}
+function listing(raw){
+  var t=raw.trim().split(/\s+/),cmd=t[0].toLowerCase(),args=t.slice(1),files=lsFiles(),now=new Date();
+  var flags=args.filter(function(a){return a.charAt(0)==="-"}),paths=args.filter(function(a){return a.charAt(0)!=="-"});
+  var here=paths.length===0||/^(~|\.|~\/|\.\/|\/home\/przemek\/?|c:\\users\\przemek\\?)$/i.test(paths[0]);
+  if(os()==="linux"){
+    if(["ls","dir","ll","la"].indexOf(cmd)<0)return null;
+    var letters=flags.map(function(f){return f==="--all"?"a":f==="--almost-all"?"A":f.replace(/^-+/,"")}).join("")+(cmd==="ll"?"l":cmd==="la"?"la":"");
+    var bad=letters.replace(/[aAflhU1]/g,"");
+    if(bad)return '<span class="err">ls: invalid option -- \''+esc(bad.charAt(0))+'\'</span>\n<span class="d">Try \'ls --help\' for more information.</span>';
+    if(!here){if(/^projec/i.test(paths[0]))return CMDS.projecten.run();return '<span class="err">ls: cannot access \''+esc(paths[0])+'\': No such file or directory</span>'}
+    var all=/[af]/.test(letters),almost=/A/.test(letters),unsorted=/[fU]/.test(letters),long=/l/.test(letters);
+    var list=files.filter(function(f){return all?true:almost?!f.dot:!(f.h||f.dot)});
+    if(!unsorted)list.sort(function(a,b){return a.dot&&b.dot?a.n.length-b.n.length:a.dot?-1:b.dot?1:a.n.replace(/^\./,"").localeCompare(b.n.replace(/^\./,""))});
+    if(unsorted){var ord=["skills.txt",".",(lang()==="en"?"projects":"projecten"),secretName(),"contact.txt","..",(lang()==="en"?"experience.txt":"ervaring.txt"),(lang()==="en"?"education.txt":"opleiding.txt"),(lang()==="en"?"certifications.txt":"certificaten.txt")];
+      list.sort(function(a,b){return ord.indexOf(a.n)-ord.indexOf(b.n)})}
+    var name=function(f){return f.d?'<span class="p-path">'+esc(f.n)+'</span>':esc(f.n)};
+    if(!long)return list.map(name).join("  ");
+    var mon=now.toLocaleDateString(lang()==="nl"?"nl-NL":"en-US",{month:"short"}).replace(".","").toLowerCase();
+    var date=mon+" "+String(now.getDate()).padStart(2," ")+" "+now.toLocaleTimeString("nl-NL",{hour:"2-digit",minute:"2-digit"});
+    return '<span class="pre">total '+(list.length*4)+"\n"+list.map(function(f){
+      var own=f.own||"przemek";
+      return (f.d?"drwxr-xr-x":"-rw-r--r--")+" "+(f.d?"3":"1")+" "+own.padEnd(7)+" "+own.padEnd(7)+" "+String(f.sz).padStart(4)+" "+date+" "+name(f);
+    }).join("\n")+"</span>";
+  }
+  if(["ls","dir","gci","get-childitem"].indexOf(cmd)<0)return null;
+  var lower=flags.map(function(f){return f.toLowerCase()});
+  for(var i=0;i<lower.length;i++){if(["-force","-hidden","-file","-directory","-name"].indexOf(lower[i])<0)
+    return '<span class="err">Get-ChildItem: A parameter cannot be found that matches parameter name \''+esc(flags[i].replace(/^-+/,""))+'\'.</span>'+(/^-[a-z]{1,3}$/.test(lower[i])?'\n<span class="d"># '+L("Dit is PowerShell, geen bash 😉","This is PowerShell, not bash 😉")+'</span>':'')}
+  if(!here){if(/^projec/i.test(paths[0]))return CMDS.projecten.run();return '<span class="err">Get-ChildItem: Cannot find path \'C:\\Users\\Przemek\\'+esc(paths[0])+'\' because it does not exist.</span>'}
+  var force=lower.indexOf("-force")>=0,hidOnly=lower.indexOf("-hidden")>=0,fOnly=lower.indexOf("-file")>=0,dOnly=lower.indexOf("-directory")>=0,nameOnly=lower.indexOf("-name")>=0;
+  var wl=files.filter(function(f){if(f.dot)return false;if(hidOnly)return !!f.h;if(f.h&&!force)return false;if(fOnly&&f.d)return false;if(dOnly&&!f.d)return false;return true});
+  wl.sort(function(a,b){return (b.d||0)-(a.d||0)||a.n.localeCompare(b.n)});
+  if(!wl.length)return "";
+  var wn=function(f){return f.d?(f.n.charAt(0).toUpperCase()+f.n.slice(1)):f.n};
+  if(nameOnly)return wl.map(function(f){return esc(wn(f))}).join("\n");
+  var d=String(now.getDate()).padStart(2,"0")+"-"+String(now.getMonth()+1).padStart(2,"0")+"-"+now.getFullYear(),tm=now.toLocaleTimeString("nl-NL",{hour:"2-digit",minute:"2-digit"});
+  return '<span class="pre">\n    Directory: C:\\Users\\Przemek\n\n'+
+    '<span class="k">'+"Mode".padEnd(15)+"LastWriteTime".padStart(17)+"Length".padStart(15)+" Name</span>\n"+
+    '<span class="k">'+"----".padEnd(15)+"-------------".padStart(17)+"------".padStart(15)+" ----</span>\n"+
+    wl.map(function(f){return (f.d?"d----":f.h?"-a-h-":"-a---")+" ".repeat(10)+d+"  "+tm+(f.d?"":String(f.sz)).padStart(15)+" "+esc(wn(f))}).join("\n")+"</span>";
+}
+function extra(input){ // overige getypte commando's
+  var raw=input.trim(),s=raw.toLowerCase();
+  if(s==="help"||s==="get-help"||s==="?"){
+    return L("Beschikbare commando's:","Available commands:")+"\n"+ORDER.map(function(k){return '  <span class="c">'+esc(cmdName(k))+'</span>'}).join("\n")+'\n  <span class="c">'+(os()==="linux"?"clear":"Clear-Host")+'</span>';
+  }
+  if(s==="whoami")return os()==="linux"?"przemek":"win11\\przemek";
+  var egg=secretFile(s);if(egg!==null)return egg;
+  var lsOut=listing(raw);if(lsOut!==null)return lsOut;
+  if(/^sudo\b/.test(s))return os()==="linux"?'[sudo] password for przemek: \n<span class="err">'+L("Netjes geprobeerd. Dit incident wordt gerapporteerd aan de blue team. 😉","Nice try. This incident will be reported to the blue team. 😉")+'</span>':'<span class="err">'+L("Netjes geprobeerd. UAC zegt nee. 😉","Nice try. UAC says no. 😉")+'</span>';
+  if(s==="exit")return L("Er is geen ontsnapping. Scroll maar naar beneden. 😄","There is no escape. Just scroll down. 😄");
+  if(s==="pwd"||s==="get-location")return os()==="linux"?"/home/przemek":"\nPath\n----\nC:\\Users\\Przemek";
+  return null;
+}
+function findKey(input){
+  var s=input.trim().toLowerCase().replace(/\s+/g," ");
+  for(var i=0;i<ORDER.length;i++){var k=ORDER[i],c=CMDS[k],all=c.linux.concat(c.win,[k]);
+    for(var j=0;j<all.length;j++){var a=all[j].toLowerCase();if(s===a||s===a.replace(/\/$/,"")||s===a.replace(/^ls -l /,"ls "))return k}}
+  if(/^cat /.test(s)){var f=s.slice(4).replace(/^~\//,"");var map={"ervaring.txt":"ervaring","experience.txt":"ervaring","skills.txt":"skills","opleiding.txt":"opleiding","education.txt":"opleiding","certificaten.txt":"certs","certifications.txt":"certs","contact.txt":"contact"};if(map[f])return map[f]}
+  return null;
+}
+
+var busy=false,inputEl=null;
+function line(html){var d=document.createElement("div");d.className="t-line";d.innerHTML=html;tBody.insertBefore(d,inputRow());return d}
+function inputRow(){return document.getElementById("tInputRow")}
+function scrollEnd(){tBody.scrollTop=tBody.scrollHeight}
+function buildInput(){
+  var row=document.createElement("div");row.className="t-input-row t-line";row.id="tInputRow";
+  row.innerHTML='<span>'+prompt_()+'</span>';
+  inputEl=document.createElement("input");inputEl.className="t-input";inputEl.type="text";inputEl.autocomplete="off";inputEl.spellcheck=false;
+  inputEl.setAttribute("autocapitalize","off");inputEl.setAttribute("aria-label",L("Typ een commando","Type a command"));
+  inputEl.addEventListener("keydown",onKey);row.appendChild(inputEl);tBody.appendChild(row);
+}
+var hist=[],hi=0;
+function onKey(e){
+  if(e.key==="Enter"){e.preventDefault();var v=inputEl.value;inputEl.value="";if(v.trim()){hist.push(v);hi=hist.length}exec(v,false)}
+  else if(e.key==="ArrowUp"){if(hi>0){hi--;inputEl.value=hist[hi]}e.preventDefault()}
+  else if(e.key==="ArrowDown"){if(hi<hist.length-1){hi++;inputEl.value=hist[hi]}else{hi=hist.length;inputEl.value=""}e.preventDefault()}
+  else if(e.key==="l"&&e.ctrlKey){e.preventDefault();clearT()}
+}
+function focusInput(){if(inputEl)inputEl.focus({preventScroll:true})}
+tBody.addEventListener("click",function(e){if(!window.getSelection().toString()&&e.target.tagName!=="A")focusInput()});
+function clearT(){Array.prototype.slice.call(tBody.children).forEach(function(c){if(c.id!=="tInputRow")c.remove()})}
+
+function output(raw){
+  var s=raw.trim().toLowerCase();
+  if(s==="clear"||s==="cls"||s==="clear-host"){clearT();return}
+  var k=findKey(raw);var html=k?CMDS[k].run():extra(raw);
+  if(html===null){html=os()==="linux"?'<span class="err">bash: '+esc(raw.trim().split(" ")[0])+': command not found</span>\n<span class="d">'+L("Typ","Type")+' help</span>'
+    :'<span class="err">'+esc(raw.trim().split(" ")[0])+" : The term '"+esc(raw.trim().split(" ")[0])+"' is not recognized as a name of a cmdlet, function, script file, or executable program.</span>\n<span class=\"d\">"+L("Typ","Type")+' help</span>'}
+  line(html);line("");
+}
+function exec(cmd,typed){
+  if(!cmd.trim()){line(prompt_());scrollEnd();return}
+  if(typed&&!reduce){
+    busy=true;inputEl.disabled=true;
+    var l=line(prompt_()+'<span class="c"></span><span class="cursor"></span>'),c=l.querySelector(".c"),cur=l.querySelector(".cursor"),i=0;
+    (function tick(){c.textContent=cmd.slice(0,++i);scrollEnd();if(i<cmd.length){setTimeout(tick,22)}else{setTimeout(function(){cur.remove();output(cmd);busy=false;inputEl.disabled=false;scrollEnd()},140)}})();
+  }else{line(prompt_()+'<span class="c">'+esc(cmd)+'</span>');output(cmd);scrollEnd()}
+}
+function buttons(){
+  tCmds.innerHTML="";
+  ORDER.forEach(function(k){var b=document.createElement("button");b.type="button";b.textContent=cmdName(k);
+    b.addEventListener("click",function(){if(busy)return;exec(cmdName(k),true)});tCmds.appendChild(b)});
+}
+function bootTerminal(){
+  tBody.innerHTML="";buildInput();
+  if(os()==="windows"){line("PowerShell 7.4.6");line("");}
+  buttons();exec(cmdName("profiel"),false);
+  tBody.scrollTop=0;
+}
+
+/* ---------- OS / taal wisselen ---------- */
+function applyState(newOs,newLang){
+  if(newOs)root.setAttribute("data-os",newOs);
+  if(newLang){root.setAttribute("data-lang",newLang);root.setAttribute("lang",newLang)}
+  document.querySelectorAll("[data-os-set]").forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-os-set")===os())});
+  document.querySelectorAll("[data-lang-set]").forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-lang-set")===lang())});
+  document.querySelector('meta[name="theme-color"]').setAttribute("content",os()==="linux"?"#222226":"#f3f3f3");
+  paths();clocks();bootTerminal();
+}
+document.querySelectorAll("[data-os-set]").forEach(function(b){b.addEventListener("click",function(){var v=b.getAttribute("data-os-set");store.set("os",v);applyState(v,null)})});
+document.querySelectorAll("[data-lang-set]").forEach(function(b){b.addEventListener("click",function(){var v=b.getAttribute("data-lang-set");store.set("lang",v);applyState(null,v)})});
+
+var qs=new URLSearchParams(location.search);
+var startOs=qs.get("os")||store.get("os")||"linux";if(startOs!=="windows")startOs="linux";
+var startLang=qs.get("lang")||store.get("lang")||"nl";if(startLang!=="en")startLang="nl";
+applyState(startOs,startLang);
+setInterval(clocks,20000);
+})();
+</script>
+</body>
+</html>
